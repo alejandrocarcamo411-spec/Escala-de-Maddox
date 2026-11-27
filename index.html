@@ -1,214 +1,82 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Escala de Maddox</title>
-    <style>
-      :root {
-        --primary: #1f4f8b;
-        --primary-light: #dfeeff;
-        --success: #2d8f5d;
-        --warning: #d97b19;
-        --danger: #d94848;
-        --bg: #f5f7fb;
-        --card: #ffffff;
-        --text: #1d2a39;
-        --muted: #5c6f82;
-        --border: #dfe7f2;
-      }
-
-      * { box-sizing: border-box; }
-
-      body {
-        margin: 0;
-        font-family: Arial, Helvetica, sans-serif;
-        background: linear-gradient(135deg, #edf4ff, #f8fafc);
-        color: var(--text);
-      }
-
-      .container {
-        max-width: 980px;
-        margin: 40px auto;
-        padding: 24px;
-      }
-
-      .header {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 28px;
-        box-shadow: 0 10px 30px rgba(31, 79, 139, 0.06);
-      }
-
-      .header h1 {
-        margin: 0 0 10px;
-        font-size: clamp(2rem, 3vw, 2.6rem);
-        color: var(--primary);
-      }
-
-      .header p {
-        margin: 0;
-        line-height: 1.6;
-        color: var(--muted);
-      }
-
-      .layout {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 24px;
-        margin-top: 24px;
-      }
-
-      .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        box-shadow: 0 10px 30px rgba(31, 79, 139, 0.05);
-      }
-
-      form {
-        padding: 24px;
-      }
-
-      .field-group {
-        margin-bottom: 20px;
-      }
-
-      .field-group h2 {
-        margin: 0 0 12px;
-        font-size: 1.05rem;
-        color: var(--primary);
-      }
-
-      .checklist {
-        display: grid;
-        gap: 10px;
-      }
-
-      label.option {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 12px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: #fafcff;
-        cursor: pointer;
-      }
-
-      input[type="checkbox"], select {
-        accent-color: var(--primary);
-      }
-
-      select {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: white;
-        color: var(--text);
-        font-size: 1rem;
-      }
-
-      .actions {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 18px;
-      }
-
-      button {
-        border: none;
-        border-radius: 12px;
-        background: var(--primary);
-        color: white;
-        padding: 12px 20px;
-        font-size: 1rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: transform 0.15s ease;
-      }
-
-      button:hover {
-        transform: translateY(-1px);
-      }
-
-      .result-panel {
-        padding: 24px;
-      }
-
-      .result-badge {
-        display: inline-block;
-        padding: 6px 14px;
-        border-radius: 999px;
-        font-weight: 700;
-        margin-bottom: 12px;
-      }
-
-      .result-name {
-        margin: 0 0 8px;
-        font-size: 2rem;
-        color: var(--text);
-      }
-
-      .result-description {
-        margin: 0;
-        line-height: 1.7;
-        color: var(--muted);
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <header class="header">
-        <h1>Escala de Maddox</h1>
-        <p>
-          Valoración de flebitis en pacientes con catéter venoso periférico. Selecciona
-          los signos presentes para obtener el grado de evaluación sugerido.
-        </p>
-      </header>
-
-      <div class="layout">
-        <form id="assessment-form" class="card">
-          <div class="field-group">
-            <h2>Signos clínicos</h2>
-            <div class="checklist">
-              <label class="option"><input type="checkbox" id="dolor" /> Dolor en la zona de punción</label>
-              <label class="option"><input type="checkbox" id="eritema" /> Eritema</label>
-              <label class="option"><input type="checkbox" id="hinchazon" /> Hinchazón</label>
-              <label class="option"><input type="checkbox" id="endurecimiento" /> Endurecimiento</label>
-              <label class="option"><input type="checkbox" id="cordon" /> Cordón venoso palpable</label>
-              <label class="option"><input type="checkbox" id="secrecion" /> Secreción purulenta</label>
-              <label class="option"><input type="checkbox" id="trombosis" /> Sospecha de trombosis</label>
-              <label class="option"><input type="checkbox" id="perfusion" /> Alteración de perfusión</label>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <h2>Extensión del cordón venoso</h2>
-            <select id="extension">
-              <option value="no-aplica">No aplica</option>
-              <option value="menor-6">Menor de 6 cm</option>
-              <option value="mayor-6">Mayor de 6 cm</option>
-            </select>
-          </div>
-
-          <div class="actions">
-            <button type="submit">Evaluar</button>
-          </div>
-        </form>
-
-        <aside class="card result-panel">
-          <div id="result-badge" class="result-badge">Grado 0</div>
-          <h2 id="result-name" class="result-name">Grado 0</h2>
-          <p id="result-description" class="result-description">
-            No se evidencia dolor, eritema, hinchazón, endurecimiento ni cordón venoso palpable.
-            La zona está sin signos de flebitis.
-          </p>
-        </aside>
-      </div>
-    </div>
-
-    <script src="script.js" defer></script>
-  </body>
-</html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf5f3"><meta name="description" content="Aventura educativa interactiva para aprender cuidados y curaciones de heridas en enfermería.">
+<title>Misión: Piel Sana | Hospital Simulado</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
+:root{--ink:#193b43;--muted:#688087;--teal:#138779;--teal2:#0e6f67;--mint:#e2f5ef;--blue:#e8f2ff;--coral:#ff816e;--yellow:#ffd66b;--line:#e4eeeb;--paper:#fff;--bg:#f4f8f6;--shadow:0 16px 50px #234d4412}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#e0f3ed 0,transparent 36%),radial-gradient(ellipse at 95% 16%,#e7efff 0,transparent 28%),var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffc94a;outline-offset:3px}.shell{max-width:1160px;margin:auto;padding:20px 28px 50px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px;font-family:Nunito,sans-serif;font-weight:900;font-size:18px}.brandmark{width:44px;height:44px;border-radius:15px;background:#d9f2eb;display:grid;place-items:center;font-size:24px}.brand small{display:block;color:var(--muted);font:600 11px 'DM Sans';letter-spacing:.08em;text-transform:uppercase;margin-top:2px}.top-actions{display:flex;gap:9px}.soft-btn{border:1px solid var(--line);background:#ffffffc9;color:var(--ink);padding:10px 15px;border-radius:13px;font-weight:700}.soft-btn:hover{background:white;transform:translateY(-1px)}.hero,.panel{background:var(--paper);border:1px solid #e8efec;border-radius:27px;box-shadow:var(--shadow)}.hero{min-height:410px;display:grid;grid-template-columns:1.13fr .87fr;overflow:hidden}.hero-copy{padding:53px 8px 48px 54px}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--mint);color:var(--teal2);padding:8px 12px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.04em}.hero h1{font:900 clamp(38px,5.1vw,62px)/1.04 Nunito,sans-serif;letter-spacing:-.04em;margin:19px 0 15px;max-width:560px}.hero h1 span{color:var(--teal)}.hero-copy p{color:var(--muted);font-size:16px;line-height:1.7;max-width:500px;margin-bottom:24px}.primary{border:0;background:var(--teal);color:white;border-radius:15px;padding:14px 21px;font-weight:800;box-shadow:0 9px 18px #1387792b;transition:.18s}.primary:hover{background:var(--teal2);transform:translateY(-2px)}.secondary{background:white;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 18px;font-weight:800}.hero-art{background:linear-gradient(145deg,#eaf7f4,#edf3ff);display:grid;place-items:center;position:relative;min-height:355px;overflow:hidden}.orb{position:absolute;border-radius:50%;background:#c9e8dc;opacity:.65}.orb.one{width:270px;height:270px;right:5%;top:10%}.orb.two{width:95px;height:95px;left:8%;bottom:10%;background:#ffdfaa}.nurse{position:relative;font-size:145px;filter:drop-shadow(0 16px 12px #245a4930);animation:float 3s ease-in-out infinite}.speech{position:absolute;top:14%;left:5%;background:#fff;border-radius:17px 17px 17px 4px;padding:13px 15px;font-weight:800;font-size:13px;box-shadow:var(--shadow);max-width:200px;z-index:2}.floating{position:absolute;right:9%;bottom:16%;font-size:39px;animation:float 3.8s ease-in-out infinite reverse}@keyframes float{50%{transform:translateY(-9px)}}.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px 0 35px}.feature{display:flex;align-items:center;gap:12px;background:#ffffffc7;border:1px solid var(--line);padding:15px;border-radius:17px}.feature-icon{font-size:25px}.feature strong{display:block;font-size:13px}.feature span{font-size:12px;color:var(--muted)}.section-title{font:900 23px Nunito;margin:32px 0 14px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.level-card{border:1px solid var(--line);background:#fff;border-radius:19px;padding:17px;display:flex;gap:12px;align-items:center;text-align:left;color:var(--ink);transition:.2s}.level-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.level-icon{width:46px;height:46px;border-radius:15px;background:var(--blue);display:grid;place-items:center;font-size:23px;flex-shrink:0}.level-card:nth-child(3n+2) .level-icon{background:#fff2df}.level-card:nth-child(3n) .level-icon{background:#f1eaff}.level-card strong{display:block;font-size:14px}.level-card small{color:var(--muted);font-size:11px}.disclaimer{font-size:12px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);margin-top:30px;padding-top:16px}.game-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.game-title{font:900 22px Nunito}.stats{display:flex;gap:9px}.stat{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:13px;font-weight:800;font-size:13px}.progress-wrap{background:#e5efeb;height:9px;border-radius:99px;overflow:hidden;margin-bottom:20px}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#20a18e,#74c9a7);border-radius:99px;transition:width .4s}.game-layout{display:grid;grid-template-columns:235px 1fr;gap:17px}.sidebar{padding:19px;height:max-content}.guide{background:#edf8f4;border-radius:17px;padding:15px;text-align:center}.guide-emoji{font-size:58px}.guide p{font-size:12px;line-height:1.55;color:#46666a;margin:5px 0}.side-label{font-size:10px;font-weight:900;color:#8aa09e;letter-spacing:.1em;margin:18px 0 9px}.stage{display:flex;gap:10px;align-items:center;padding:9px 5px;color:#829398;font-size:12px;font-weight:700}.stage b{width:26px;height:26px;border-radius:50%;background:#edf2f0;display:grid;place-items:center}.stage.active{color:var(--teal2)}.stage.active b{background:var(--teal);color:white}.stage.done{color:#2c9b73}.stage.done b{background:#dcf4e9;color:#16855f}.challenge{padding:30px;min-height:400px}.challenge-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.tag{padding:7px 10px;background:#edf7f4;border-radius:999px;color:var(--teal2);font-size:11px;font-weight:900}.q-count{font-size:12px;color:var(--muted);font-weight:700}.case-art{background:linear-gradient(120deg,#edf7f6,#eff3ff);border-radius:18px;min-height:125px;display:grid;place-items:center;font-size:60px;margin:8px 0 17px}.question{font:900 clamp(20px,3vw,27px)/1.25 Nunito;margin:9px 0 8px}.context{color:var(--muted);line-height:1.65;margin:0 0 18px;font-size:14px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 15px;text-align:left;color:var(--ink);font-weight:700;line-height:1.45;transition:.16s}.answer:hover{border-color:#9bd3c4;background:#f7fcfa;transform:translateY(-1px)}.answer.selected{border-color:var(--teal);background:#e8f7f2}.answer.correct{border-color:#37aa77;background:#e6f8ee}.answer.wrong{border-color:#eb8d7e;background:#fff0ed}.answer:disabled{cursor:default}.feedback{margin-top:17px;border-radius:15px;padding:14px 16px;line-height:1.55;font-size:13px;animation:pop .25s ease}.feedback.good{background:#e8f8ef;color:#226b4b}.feedback.bad{background:#fff2e9;color:#86562d}@keyframes pop{from{transform:translateY(5px);opacity:0}to{transform:none;opacity:1}}.feedback strong{display:block;margin-bottom:3px}.next-row{display:flex;justify-content:flex-end;margin-top:15px}.pick-hint{color:var(--muted);font-size:12px;margin:4px 0 12px}.order-list{display:grid;gap:9px}.order-item{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:white;cursor:grab;font-size:13px;font-weight:700}.order-item.dragging{opacity:.4}.order-item .grip{color:#92a5a2}.order-item .move{margin-left:auto;border:0;background:#f1f6f4;border-radius:8px;padding:5px 8px;color:var(--ink)}.review{display:grid;gap:8px;margin:15px 0}.review-item{display:flex;justify-content:space-between;background:#f7faf8;padding:11px;border-radius:12px;font-size:13px}.modal-backdrop{position:fixed;inset:0;background:#173c3b75;z-index:5;display:grid;place-items:center;padding:16px;backdrop-filter:blur(4px)}.modal{background:#fff;width:min(760px,100%);max-height:88vh;overflow:auto;border-radius:24px;padding:24px;box-shadow:0 24px 80px #133f3d45}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal h2{font:900 25px Nunito;margin:0}.close{border:0;background:#f0f5f3;border-radius:11px;width:38px;height:38px;font-size:19px}.catalog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.type-card{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fcfefd}.type-card h3{margin:0 0 8px;font:800 15px Nunito;color:var(--teal2)}.type-card p{font-size:12px;line-height:1.55;color:#526b70;margin:5px 0}.type-card b{color:var(--ink)}.result-hero{text-align:center;padding:15px}.result-hero .big{font-size:72px}.result-hero h2{font:900 34px Nunito;margin:4px}.result-hero p{color:var(--muted)}.result-metrics{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px}.metric{background:#f3f8f6;padding:12px 18px;border-radius:14px;font-weight:800}.metric small{display:block;color:var(--muted);font-size:10px}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px}.hidden{display:none!important}.timer{color:#c26043}.timer.urgent{animation:pulse .65s infinite alternate}@keyframes pulse{to{transform:scale(1.1)}}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#193b43;color:white;padding:11px 16px;border-radius:13px;z-index:8;font-size:13px}
+@media(max-width:760px){.shell{padding:14px 15px 35px}.hero{grid-template-columns:1fr}.hero-copy{padding:34px 25px 20px}.hero-art{min-height:220px}.nurse{font-size:108px}.speech{top:8%;left:4%}.feature-row{grid-template-columns:1fr}.levels{grid-template-columns:1fr 1fr}.game-layout{grid-template-columns:1fr}.sidebar{padding:13px}.guide{display:none}.side-label{display:none}.stage-list{display:flex;overflow:auto;gap:9px}.stage{white-space:nowrap;padding:4px}.challenge{padding:21px 17px}.answers{grid-template-columns:1fr}.game-top{align-items:flex-start}.stats{gap:5px}.stat{padding:8px;font-size:11px}.catalog-grid{grid-template-columns:1fr}.hero h1{font-size:43px}}@media(max-width:440px){.levels{grid-template-columns:1fr}.brand{font-size:15px}.topbar{align-items:flex-start}.soft-btn{padding:9px;font-size:12px}.game-title{font-size:17px}.stat{font-size:10px;padding:7px}.challenge-head{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main class="shell"><header class="topbar"><div class="brand"><div class="brandmark">🩹</div><div>Misión: Piel Sana<small>Hospital Simulado · Academia de cuidados</small></div></div><div class="top-actions"><button class="soft-btn" id="soundBtn" aria-label="Activar o desactivar sonido">🔊 Sonido</button><button class="soft-btn" id="catalogBtn">📚 Guía clínica</button></div></header><section id="home"><div class="hero"><div class="hero-copy"><span class="eyebrow">✦ SIMULADOR DE ENFERMERÍA</span><h1>Tu turno.<br><span>Tu cuidado.</span></h1><p>El Hospital Buen Cuidado necesita tu criterio. Resuelve casos, prepara materiales y acompaña a tus pacientes mientras aprendes sobre curación de heridas.</p><button class="primary" id="startBtn">Comenzar mi turno <span aria-hidden="true">→</span></button></div><div class="hero-art"><div class="orb one"></div><div class="orb two"></div><div class="speech">¡Hola! Soy Alex 👋<br>¿Listo para tu turno?</div><div class="nurse" aria-label="Enfermero guía">🧑‍⚕️</div><div class="floating">💚</div></div></div><div class="feature-row"><div class="feature"><div class="feature-icon">🏥</div><div><strong>6 estaciones clínicas</strong><span>Practica con situaciones variadas</span></div></div><div class="feature"><div class="feature-icon">⭐</div><div><strong>Gana insignias</strong><span>Aprende y suma puntos</span></div></div><div class="feature"><div class="feature-icon">📱</div><div><strong>Juega donde quieras</strong><span>Diseñado para móvil y escritorio</span></div></div></div><h2 class="section-title">Tu recorrido de hoy</h2><div class="levels" id="homeLevels"></div><p class="disclaimer"><strong>Uso educativo:</strong> este simulador refuerza principios generales; no sustituye protocolos institucionales, valoración profesional ni indicaciones clínicas. Selecciona la técnica y el apósito según la herida, el paciente, las instrucciones del fabricante y el protocolo local. Si hay infección sospechada o deterioro, escala y consulta al equipo responsable.</p></section><section id="game" class="hidden"><div class="game-top"><div><div class="game-title" id="gameTitle">Estación</div><div style="font-size:12px;color:var(--muted)" id="gameSubtitle">Hospital Buen Cuidado</div></div><div class="stats"><div class="stat">⭐ <span id="score">0</span></div><div class="stat">🩺 <span id="progressText">0/18</span></div><div class="stat timer hidden" id="timerBox">⏱ <span id="timer">20</span>s</div></div></div><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div><div class="game-layout"><aside class="panel sidebar"><div class="guide"><div class="guide-emoji">🧑‍⚕️</div><strong>Alex, tu mentor</strong><p id="guideLine">Cada decisión cuenta. ¡Vamos!</p></div><div class="side-label">ESTACIONES</div><div class="stage-list" id="stageList"></div></aside><article class="panel challenge" id="challenge"></article></div></section><section id="results" class="hidden"></section><div id="modalRoot"></div><div id="toastRoot" aria-live="polite"></div></main>
+<script>
+const levels=[
+ {name:'Identifica la curación',icon:'🔎',short:'Observa y decide',mode:'single',tag:'OBSERVACIÓN',intro:'Observa la situación y elige el enfoque de cuidado más apropiado.',questions:[
+ {art:'🩹',title:'Un raspón superficial',context:'Una persona tiene una abrasión pequeña, limpia y poco profunda en la rodilla. No hay signos de infección ni sangrado activo.',options:['Curación simple','Curación de herida infectada','Curación avanzada','Curación de úlcera por presión'],answer:0,why:'Una lesión superficial y limpia suele requerir cuidado básico y protección. Valora la herida y sigue el protocolo local; no todas las heridas necesitan el mismo apósito.'},
+ {art:'🧵',title:'Incisión posoperatoria',context:'Paciente en recuperación con incisión quirúrgica cerrada. El apósito se revisa de acuerdo con la orden y el protocolo del servicio.',options:['Curación de herida quirúrgica','Curación húmeda siempre','Curación de úlcera por presión','Curación plana'],answer:0,why:'La herida quirúrgica requiere observar aproximación de bordes, drenaje y signos de infección, respetando técnica aséptica y las indicaciones del equipo.'},
+ {art:'🛏️',title:'Lesión en zona de apoyo',context:'Persona con movilidad limitada presenta una lesión sobre el sacro. Se necesita valorar profundidad, tejido y piel circundante.',options:['Curación de úlcera por presión','Curación seca rutinaria','Curación simple','Curación plana'],answer:0,why:'Las lesiones por presión requieren valoración completa, clasificación según el sistema adoptado, alivio de presión y un plan individualizado.'}
+ ]},
+ {name:'Prepara los materiales',icon:'🧰',short:'Elige el equipo',mode:'multi',tag:'MATERIALES',intro:'Selecciona todos los elementos adecuados para el caso. No olvides la seguridad.',questions:[
+ {art:'🧤',title:'Herida limpia, superficial',context:'Prepararás una curación simple. ¿Qué materiales básicos podrían ser pertinentes, según protocolo y necesidad?',options:['Higiene de manos y guantes apropiados','Solución de limpieza indicada por protocolo','Apósito limpio adecuado al exudado','Instrumental estéril para toda herida sin excepción','Antiséptico concentrado dentro del lecho en todos los casos'],answer:[0,1,2],why:'La selección depende del procedimiento y protocolo. Higiene de manos, guantes según riesgo y un apósito adecuado son esenciales. No todo lecho requiere instrumental estéril ni antiséptico; evita productos citotóxicos sin indicación.'},
+ {art:'💧',title:'Herida con exudado',context:'El equipo indica un apósito que gestione humedad y exudado. ¿Qué considerarías preparar?',options:['Apósito absorbente apropiado a cantidad de exudado','Guantes y material para proteger la piel perilesional','Registro de aspecto y cantidad del exudado','Gasa seca adherida al lecho como primera opción','Elegir apósito sin valorar la herida'],answer:[0,1,2],why:'El apósito se elige con valoración del lecho, exudado y piel circundante. Protege la piel y documenta hallazgos; evita material que se adhiera y traumatice el tejido.'},
+ {art:'🧼',title:'Sospecha de infección',context:'Hay aumento de dolor y drenaje; el profesional responsable realizará valoración. Selecciona lo apropiado para una atención segura.',options:['Higiene de manos y precauciones estándar','Valorar y documentar signos; comunicar cambios','Seguir indicación y protocolo para toma de muestra si se ordena','Iniciar antibiótico tópico por cuenta propia','Compartir material entre pacientes'],answer:[0,1,2],why:'Aplica precauciones estándar, comunica y documenta. Las muestras y tratamientos siguen indicación y protocolo. Nunca prescribas o inicies antimicrobianos sin autorización.'}
+ ]},
+ {name:'¿Qué harías?',icon:'🩺',short:'Casos clínicos',mode:'single',tag:'CRITERIO CLÍNICO',intro:'Piensa primero en la valoración, la seguridad y las necesidades de la persona.',questions:[
+ {art:'💧',title:'Lecho seco y tejido viable',context:'En una herida seleccionada para ambiente húmedo, el equipo busca favorecer un entorno equilibrado. ¿Qué principio guía el cuidado?',options:['Mantener humedad terapéutica equilibrada, sin macerar bordes','Secar el lecho a toda costa','Cubrir con cualquier apósito disponible','Aplicar antiséptico fuerte de rutina'],answer:0,why:'El manejo moderno busca equilibrio de humedad: favorecer cicatrización sin macerar la piel perilesional. La elección depende de valoración y protocolo.'},
+ {art:'🚨',title:'Cambio preocupante',context:'Durante la valoración observas mayor enrojecimiento, calor, dolor y drenaje nuevo. ¿Cuál es la respuesta más segura?',options:['Documentar, valorar, comunicar al equipo y seguir el plan/protocolo','Ignorarlo si no hay fiebre','Cambiar por antibiótico tópico sin consultar','Cerrar la herida con adhesivo'],answer:0,why:'Los cambios pueden indicar complicación. Valora y documenta, comunica oportunamente y sigue el protocolo; la infección no se determina por un signo aislado.'},
+ {art:'🛏️',title:'Prevención de presión',context:'Paciente encamado con riesgo elevado de lesión por presión. Además de la curación indicada, ¿qué cuidado es clave?',options:['Aliviar presión y reposicionar según plan individual','Masajear con fuerza el eritema persistente','Usar un aro de apoyo en toda lesión','Mantener la piel húmeda por sudor'],answer:0,why:'La prevención requiere valoración del riesgo, redistribución de presión, movilidad/reposicionamiento individualizado, cuidado de la piel y nutrición según necesidades.'}
+ ]},
+ {name:'Ordena los pasos',icon:'🧩',short:'Secuencia segura',mode:'order',tag:'TÉCNICA SEGURA',intro:'Organiza la secuencia general. Adáptala siempre al protocolo y al tipo de herida.',questions:[
+ {art:'🧼',title:'Preparación y valoración',context:'Ordena estos pasos generales para una curación segura.',items:['Retirar el apósito previo con técnica apropiada y valorar la herida','Realizar higiene de manos y preparar el entorno/material','Colocarse guantes apropiados y retirar el apósito; desecharlo con seguridad','Limpiar según protocolo, de la zona menos contaminada a la más contaminada','Colocar apósito indicado, desechar residuos y retirar guantes','Realizar higiene de manos y documentar valoración/intervención'],answer:['Realizar higiene de manos y preparar el entorno/material','Colocarse guantes apropiados y retirar el apósito; desecharlo con seguridad','Retirar el apósito previo con técnica apropiada y valorar la herida','Limpiar según protocolo, de la zona menos contaminada a la más contaminada','Colocar apósito indicado, desechar residuos y retirar guantes','Realizar higiene de manos y documentar valoración/intervención'],why:'Secuencia general: prepara, retira y valora, limpia con técnica adecuada, protege/cubre, descarta material, higiene de manos y documentación. La técnica concreta depende del procedimiento y norma local.'},
+ {art:'📝',title:'Cierre del procedimiento',context:'Ordena las acciones para completar el cuidado y dejar un registro útil.',items:['Registrar localización, dimensiones/tejido si corresponde, exudado y piel','Confirmar identidad, explicar procedimiento y brindar privacidad','Evaluar dolor y reunir el material indicado','Realizar la curación con técnica aséptica apropiada','Reevaluar confort, seguridad y respuesta; comunicar hallazgos relevantes'],answer:['Confirmar identidad, explicar procedimiento y brindar privacidad','Evaluar dolor y reunir el material indicado','Realizar la curación con técnica aséptica apropiada','Reevaluar confort, seguridad y respuesta; comunicar hallazgos relevantes','Registrar localización, dimensiones/tejido si corresponde, exudado y piel'],why:'Identificación y consentimiento/explicación preceden a la intervención. Después se reevalúa y documenta con datos objetivos, además de escalar hallazgos.'},
+ {art:'🧴',title:'Preparar un campo limpio',context:'Ordena la preparación previa a la cura, según el protocolo de tu institución.',items:['Verificar indicación, alergias y plan de cuidados','Higiene de manos y preparación del espacio','Explicar, identificar al paciente y posicionarlo con privacidad','Reunir material y verificar integridad/fecha del material estéril si aplica'],answer:['Verificar indicación, alergias y plan de cuidados','Higiene de manos y preparación del espacio','Explicar, identificar al paciente y posicionarlo con privacidad','Reunir material y verificar integridad/fecha del material estéril si aplica'],why:'Verifica primero el plan y riesgos, prepara el entorno, identifica y explica, y reúne material íntegro apropiado. Los pasos se ajustan a la política institucional.'}
+ ]},
+ {name:'Verdadero o falso',icon:'✅',short:'Mitos y hechos',mode:'tf',tag:'COMPRUEBA',intro:'Distingue prácticas seguras de ideas que conviene revisar.',questions:[
+ {art:'🧴',title:'Antisépticos en el lecho',context:'“Todo lecho de herida debe limpiarse con antiséptico fuerte en cada curación.”',options:['Verdadero','Falso'],answer:1,why:'Falso. La limpieza y los productos se seleccionan por indicación, tejido y protocolo. Algunos antisépticos pueden dañar tejido viable; no son de uso universal.'},
+ {art:'🧤',title:'Higiene de manos',context:'“Los guantes sustituyen la higiene de manos si no se ven sucios.”',options:['Verdadero','Falso'],answer:1,why:'Falso. La higiene de manos se realiza en los momentos indicados, también antes y después del uso de guantes. Los guantes no la reemplazan.'},
+ {art:'📋',title:'Valoración y documentación',context:'“La elección del apósito debe considerar el lecho, el exudado, la piel perilesional y los objetivos de cuidado.”',options:['Verdadero','Falso'],answer:0,why:'Verdadero. La selección individualizada y la reevaluación apoyan un cuidado seguro y permiten detectar cambios.'}
+ ]},
+ {name:'Reto contrarreloj',icon:'⏱️',short:'Ronda rápida',mode:'timed',tag:'20 SEGUNDOS',intro:'¡Ronda relámpago! Responde antes de que termine el tiempo.',questions:[
+ {art:'🩹',title:'¿Qué describe una curación plana?',context:'El término describe una forma de cubrir/proteger una herida con apósito, no una categoría universal de producto. ¿Qué debe guiar su uso?',options:['Valoración de herida y protocolo local','Usarla en cualquier herida sin valorar','Mantenerla siempre sin cambios','Aplicarla solo con antibiótico'],answer:0,why:'“Plana” puede emplearse con variaciones según el contexto. Valora la herida y usa el término/abordaje definido por tu institución.'},
+ {art:'🌬️',title:'¿Curación seca?',context:'El enfoque seco puede utilizarse en situaciones seleccionadas según objetivo clínico. ¿Qué precaución es importante?',options:['Evitar que una gasa se adhiera al tejido viable; revisar indicación','Usarla de rutina en todo lecho','No valorar dolor al retirarla','Aplicar polvo en todas las heridas'],answer:0,why:'El tipo de apósito debe ajustarse a la herida; el material adherido puede lesionar tejido al retirarlo. Reevalúa y sigue indicaciones.'},
+ {art:'🧬',title:'Herida crónica',context:'Una lesión no progresa como se espera. ¿Qué enfoque es más integral?',options:['Valorar causas y factores del paciente, tratar etiología y planificar seguimiento','Cambiar apósito a diario sin evaluación','Limitarse a cubrirla','Ignorar nutrición, perfusión y presión'],answer:0,why:'Las heridas crónicas necesitan valoración holística, manejo de causa (p. ej., presión o perfusión), objetivos realistas y seguimiento interdisciplinario.'}
+ ]}
+];
+const catalog=[
+['Curación simple','Cuidado básico de herida menor, superficial y sin complicaciones; no es una técnica única.','Limpiar/proteger, favorecer cicatrización y prevenir contaminación.','Heridas superficiales seleccionadas tras valoración.','Higiene de manos, guantes apropiados, solución indicada, gasas/apósito limpio según necesidad.','Verificar paciente y plan; valorar; limpiar según protocolo; proteger/cubrir; desechar material e higiene de manos.','Vigilar dolor, enrojecimiento, calor, exudado; evitar productos no indicados y documentar.'],
+['Curación plana','Descripción variable de cobertura/protección simple con apósito plano; confirmar el significado en el protocolo local.','Proteger la superficie y gestionar el exudado conforme al producto.','Heridas seleccionadas que requieren apósito de cobertura no especializado.','Apósito/gasa compatible con herida, fijación, guantes y solución de limpieza indicada.','Valorar lecho y exudado; limpiar; colocar la cobertura sin tensión y fijar; registrar.','No asumir que “plana” determina por sí sola el producto; evitar presión excesiva y adherencia al lecho.'],
+['Curación húmeda','Manejo del lecho en un entorno de humedad terapéutica equilibrada con apósitos apropiados.','Favorecer cicatrización y manejo del exudado evitando sequedad o maceración.','Heridas donde el apósito elegido permite mantener humedad equilibrada.','Apósito seleccionado (p. ej., hidrocoloide, hidrogel o espuma según indicación), protección perilesional.','Valorar tejido/exudado; seleccionar producto; aplicar según fabricante; revisar y reevaluar.','No hay apósito universal; evitar maceración, revisar sensibilidad/alergias y seguir indicación clínica.'],
+['Curación seca','Abordaje con cobertura seca en casos seleccionados; no implica que toda herida deba mantenerse seca.','Proteger o absorber, según objetivos clínicos.','Situaciones indicadas por valoración y protocolo; algunas heridas requieren otro balance de humedad.','Apósito seco/no adherente o gasa según plan; fijación; guantes.','Valorar; limpiar según protocolo; aplicar producto adecuado y revisar respuesta.','Gasa seca puede adherirse y traumatizar tejido viable. No usar automáticamente en todas las heridas.'],
+['Curación avanzada','Uso de apósitos/tecnologías especializadas seleccionados según evaluación integral.','Manejar exudado, proteger tejido y apoyar objetivos de cicatrización.','Heridas complejas o necesidades específicas, según valoración y recursos.','Producto avanzado indicado (p. ej., espuma, alginato, hidroﬁbra), barrera cutánea y material apropiado.','Evaluar paciente y lecho; definir objetivo; aplicar según fabricante/plan; documentar y reevaluar.','Formación y protocolo requeridos; vigilar infección, piel perilesional, alergias y necesidad de derivación.'],
+['Herida infectada','Cuidado de herida con infección sospechada/confirmada o signos que requieren evaluación clínica.','Controlar contaminación, valorar y comunicar; apoyar tratamiento prescrito.','Signos locales/sistémicos valorados clínicamente; no diagnosticar por un solo hallazgo.','EPP según riesgo, material de limpieza, apósito apropiado; toma de muestra solo si se indica.','Aplicar precauciones; valorar y documentar; comunicar; seguir plan y órdenes; eliminar residuos con seguridad.','No iniciar antimicrobianos por cuenta propia; vigilar deterioro/sepsis y escalar urgentemente según protocolo.'],
+['Herida quirúrgica','Cuidado de incisión relacionada con procedimiento quirúrgico, según indicaciones posoperatorias.','Proteger incisión, observar cicatrización e identificar complicaciones.','Incisión posoperatoria y cambio de apósito según plan quirúrgico/protocolo.','Material indicado, guantes; técnica aséptica/estéril según procedimiento local.','Verificar orden; valorar bordes/drenaje; realizar cuidado indicado; proteger y registrar.','Vigilar dehiscencia, sangrado, infección; no retirar suturas ni manipular dispositivos sin autorización.'],
+['Úlcera por presión','Lesión localizada por presión, a veces combinada con cizalla, habitualmente sobre prominencia ósea o dispositivo.','Tratar la lesión y aliviar presión; prevenir nuevas lesiones.','Tras valoración y clasificación conforme al sistema institucional.','Apósitos según tejido/exudado; barrera cutánea; herramientas de descarga según plan.','Valorar piel, lesión y riesgo; descargar presión; plan individual; documentar cambios y coordinar equipo.','No masajear eritema persistente ni usar categorías inaplicables; valorar nutrición, movilidad y perfusión.'],
+['Herida crónica','Herida cuya cicatrización se prolonga por factores locales o sistémicos; precisa abordar causa y persona.','Promover cicatrización, controlar síntomas y atender etiología/factores asociados.','Úlceras venosas/arteriales/diabéticas y otras lesiones de evolución prolongada, con evaluación clínica.','Apósito según herida; material específico para causa (p. ej. compresión solo con evaluación/indicación).','Valorar perfusión, presión, diabetes y otros factores; establecer objetivos; cuidar lecho y hacer seguimiento multidisciplinario.','No aplicar compresión sin valoración vascular/orden; vigilar cambios, dolor y signos de complicación.']
+];
+const $=s=>document.querySelector(s);let state={active:false,level:0,q:0,score:0,correct:0,wrong:0,answers:0,missed:new Set(),wrongItems:[],started:0,sound:true,seconds:20,timerId:null,locked:false,selection:[],order:[]};
+function play(ok=true){if(!state.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:220;o.type=ok?'sine':'triangle';g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.start();o.stop(c.currentTime+.19)}catch(e){}}
+function setView(which){['home','game','results'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==which));window.scrollTo({top:0,behavior:'smooth'})}
+function levelCards(){ $('#homeLevels').innerHTML=levels.map((l,i)=>`<button class="level-card" data-level="${i}"><span class="level-icon">${l.icon}</span><span><strong>${i+1}. ${l.name}</strong><small>${l.short}</small></span></button>`).join('');document.querySelectorAll('.level-card').forEach(b=>b.onclick=()=>startGame(false,+b.dataset.level));}
+function startGame(retry=false,from=0){clearInterval(state.timerId);let selected=retry?[...state.missed]:levels.map((_,i)=>i);if(!selected.length)selected=levels.map((_,i)=>i);state={...state,active:true,route:selected,routePos:selected.indexOf(from)>=0?selected.indexOf(from):0,level:selected[selected.indexOf(from)>=0?selected.indexOf(from):0],q:0,score:0,correct:0,wrong:0,answers:0,missed:retry?state.missed:new Set(),wrongItems:retry?state.wrongItems:[],started:Date.now(),locked:false,selection:[]};setView('game');render()}
+function current(){return levels[state.level].questions[state.q]}
+function render(){clearInterval(state.timerId);state.level=state.route[state.routePos];const l=levels[state.level],q=current();state.locked=false;state.selection=[];$('#gameTitle').textContent=`Estación ${state.level+1}: ${l.name}`;$('#gameSubtitle').textContent=l.intro;$('#score').textContent=state.score;$('#progressText').textContent=`${state.answers}/${state.route.length*3}`;$('#progressBar').style.width=`${state.answers/(state.route.length*3)*100}%`;$('#guideLine').textContent=['¡Observa cada detalle!','Elige materiales con intención.','La seguridad empieza al valorar.','Cada paso tiene su momento.','¿Mito o práctica segura?','¡Tú puedes, respira y decide!'][state.level];$('#stageList').innerHTML=levels.map((x,i)=>`<div class="stage ${i===state.level?'active':state.route.slice(0,state.routePos).includes(i)?'done':''}"><b>${i<state.level?'✓':i+1}</b><span>${x.name}</span></div>`).join('');$('#timerBox').classList.toggle('hidden',l.mode!=='timed');let html=`<div class="challenge-head"><span class="tag">${l.tag}</span><span class="q-count">CASO ${state.q+1} DE ${l.questions.length}</span></div><div class="case-art" aria-label="Ilustración: ${q.title}">${q.art}</div><h2 class="question">${q.title}</h2><p class="context">${q.context}</p>`;
+if(l.mode==='order'){state.order=shuffle([...q.items]);html+=`<p class="pick-hint">↕ Arrastra para ordenar o usa las flechas. Primero la preparación, al final el registro.</p><div class="order-list" id="orderList">${state.order.map((x,i)=>`<div class="order-item" draggable="true" data-i="${i}"><span class="grip">⠿</span><span>${x}</span><button class="move" data-dir="-1" aria-label="Mover arriba">↑</button><button class="move" data-dir="1" aria-label="Mover abajo">↓</button></div>`).join('')}</div>`}else if(l.mode==='multi'){html+=`<p class="pick-hint">☑ Puedes elegir varias opciones. Pulsa “Comprobar selección” cuando termines.</p><div class="answers">${q.options.map((o,i)=>`<button class="answer" data-i="${i}">□ &nbsp;${o}</button>`).join('')}</div>`}else{html+=`<div class="answers">${q.options.map((o,i)=>`<button class="answer" data-i="${i}">${l.mode==='tf'?'◉ ':''}${o}</button>`).join('')}</div>`}
+html+=`<div id="feedbackRoot"></div><div class="next-row">${l.mode==='multi'?'<button class="primary" id="checkBtn">Comprobar selección →</button>':l.mode==='order'?'<button class="primary" id="checkBtn">Comprobar orden →</button>':''}</div>`;$('#challenge').innerHTML=html;
+if(l.mode==='single'||l.mode==='tf'||l.mode==='timed')document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>answerSingle(+b.dataset.i));if(l.mode==='multi')document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>togglePick(b));if(l.mode==='multi'||l.mode==='order')$('#checkBtn').onclick=()=>l.mode==='multi'?checkMulti():checkOrder();if(l.mode==='order')enableOrder();if(l.mode==='timed'){state.seconds=20;tick();state.timerId=setInterval(()=>{state.seconds--;tick();if(state.seconds<=0){clearInterval(state.timerId);answerSingle(-1)}},1000)} }
+function tick(){$('#timer').textContent=state.seconds;$('#timerBox').classList.toggle('urgent',state.seconds<=6)}function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function togglePick(btn){if(state.locked)return;let i=+btn.dataset.i;if(state.selection.includes(i))state.selection=state.selection.filter(x=>x!==i);else state.selection.push(i);btn.classList.toggle('selected',state.selection.includes(i));btn.innerHTML=(state.selection.includes(i)?'☑':'□')+' &nbsp;'+current().options[i]}
+function answerSingle(i){if(state.locked)return;clearInterval(state.timerId);const q=current(),ok=i===q.answer;state.locked=true;state.answers++;ok?state.correct++:(state.wrong++,state.missed.add(state.level),state.wrongItems.push({level:state.level,title:q.title}));if(ok)state.score+=10;play(ok);document.querySelectorAll('.answer').forEach((b,n)=>{b.disabled=true;if(n===q.answer)b.classList.add('correct');if(n===i&&!ok)b.classList.add('wrong')});feedback(ok,q.why);}
+function checkMulti(){if(state.locked)return;if(!state.selection.length){toast('Selecciona al menos una opción.');return}const q=current(),a=[...state.selection].sort(),b=[...q.answer].sort(),ok=a.length===b.length&&a.every((x,i)=>x===b[i]);state.locked=true;state.answers++;ok?state.correct++:(state.wrong++,state.missed.add(state.level),state.wrongItems.push({level:state.level,title:q.title}));if(ok)state.score+=10;play(ok);document.querySelectorAll('.answer').forEach((el,i)=>{el.disabled=true;if(q.answer.includes(i))el.classList.add('correct');if(state.selection.includes(i)&&!q.answer.includes(i))el.classList.add('wrong')});feedback(ok,q.why)}
+function checkOrder(){if(state.locked)return;const q=current(),ok=state.order.every((x,i)=>x===q.answer[i]);state.locked=true;state.answers++;ok?state.correct++:(state.wrong++,state.missed.add(state.level),state.wrongItems.push({level:state.level,title:q.title}));if(ok)state.score+=10;play(ok);document.querySelectorAll('.order-item').forEach(el=>{el.draggable=false;el.style.borderColor=ok?'#37aa77':'#eb8d7e'});document.querySelectorAll('.move').forEach(b=>b.disabled=true);feedback(ok,q.why)}
+function feedback(ok,text){$('#feedbackRoot').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><strong>${ok?'¡Muy bien! +10 puntos':'Buen intento: así se aprende'}</strong>${text}</div><div class="next-row"><button class="primary" id="nextBtn">${state.q<2?'Siguiente caso':'Ver resumen de estación'} →</button></div>`;$('#nextBtn').onclick=advance}
+function advance(){if(state.q<2){state.q++;render();return}showLevelSummary()}
+function showLevelSummary(){clearInterval(state.timerId);const total=state.correct+state.wrong,pct=total?Math.round(state.correct/total*100):0;let emoji=pct===100?'🏅':pct>=67?'✨':'🌱';$('#challenge').innerHTML=`<div class="result-hero"><div class="big">${emoji}</div><span class="tag">ESTACIÓN COMPLETADA</span><h2>${levels[state.level].name}</h2><p>${pct>=67?'¡Buen trabajo, equipo! Sigue así.':'Cada caso te ayuda a fortalecer tu criterio clínico.'}</p><div class="result-metrics"><div class="metric">${state.correct} / ${total}<small>ACERTADAS</small></div><div class="metric">${pct}%<small>APRENDIZAJE</small></div><div class="metric">⭐ ${state.score}<small>PUNTOS</small></div></div></div><div class="next-row"><button class="primary" id="continueBtn">${state.routePos<state.route.length-1?'Ir a la siguiente estación':'Ver resultados finales'} →</button></div>`;$('#continueBtn').onclick=()=>{state.routePos++;if(state.routePos<state.route.length){state.q=0;render()}else finish()}}
+function finish(){clearInterval(state.timerId);state.active=false;const pct=state.answers?Math.round(state.correct/state.answers*100):0,elapsed=Math.floor((Date.now()-state.started)/1000),medal=pct>=90?'🏆':'pct';$('#results').innerHTML=`<div class="panel" style="padding:28px"><div class="result-hero"><div class="big">${pct>=90?'🏆':pct>=70?'🥇':pct>=45?'🥈':'🌱'}</div><span class="tag">TURNO COMPLETADO</span><h2>${pct>=90?'¡Excelente cuidado!':pct>=70?'¡Buen trabajo!':'¡Cada turno te hace crecer!'}</h2><p>${pct>=70?'Tu criterio y atención hacen la diferencia.':'Repasa tus estaciones y vuelve a intentarlo. ¡Vas progresando!'}</p><div class="result-metrics"><div class="metric">${pct}%<small>CALIFICACIÓN</small></div><div class="metric">${state.correct} / ${state.answers}<small>RESPUESTAS CORRECTAS</small></div><div class="metric">${state.wrong}<small>POR REPASAR</small></div><div class="metric">${Math.floor(elapsed/60)}:${String(elapsed%60).padStart(2,'0')}<small>TIEMPO</small></div></div><div class="result-actions"><button class="primary" id="againBtn">🔄 Jugar de nuevo</button>${state.missed.size?'<button class="secondary" id="retryBtn">🎯 Repetir estaciones con errores</button>':''}<button class="secondary" id="homeBtn">← Inicio</button></div></div><h3 class="section-title">${state.wrongItems.length?'Estaciones para repasar':'Tus insignias'}</h3><div class="review">${state.wrongItems.length?[...new Set(state.wrongItems.map(x=>x.level))].map(i=>`<div class="review-item"><span>${levels[i].icon} ${levels[i].name}</span><strong>Repetir práctica</strong></div>`).join(''):'<div class="review-item"><span>🌟 Explorador de cuidados · 🧼 Guardián de la asepsia · 💚 Aliado de la piel</span><strong>¡Desbloqueadas!</strong></div>'}</div><p class="disclaimer">Recuerda: las decisiones del juego son educativas. Aplica siempre el protocolo de tu institución y consulta al equipo responsable.</p></div>`;setView('results');$('#againBtn').onclick=()=>startGame(false);$('#homeBtn').onclick=()=>setView('home');if($('#retryBtn'))$('#retryBtn').onclick=()=>startGame(true)}
+function enableOrder(){const list=$('#orderList');let dragged=null;list.querySelectorAll('.order-item').forEach(el=>{el.addEventListener('dragstart',()=>{dragged=el;el.classList.add('dragging')});el.addEventListener('dragend',()=>{el.classList.remove('dragging');syncOrder()});el.addEventListener('dragover',e=>{e.preventDefault();if(dragged&&dragged!==el){const r=el.getBoundingClientRect();list.insertBefore(dragged,e.clientY<r.top+r.height/2?el:el.nextSibling)}});el.querySelectorAll('.move').forEach(btn=>btn.onclick=e=>{e.stopPropagation();const item=btn.closest('.order-item'),all=[...list.children],idx=all.indexOf(item),to=idx+(+btn.dataset.dir);if(to>=0&&to<all.length){if(+btn.dataset.dir<0)list.insertBefore(item,all[to]);else list.insertBefore(all[to],item);syncOrder()}})});function syncOrder(){state.order=[...list.querySelectorAll('.order-item span:nth-child(2)')].map(x=>x.textContent)}}
+function openCatalog(){const root=$('#modalRoot');root.innerHTML=`<div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Guía clínica"><div class="modal"><div class="modal-head"><div><span class="tag">GUÍA DE BOLSILLO</span><h2>Tipos de curación</h2></div><button class="close" aria-label="Cerrar">×</button></div><p class="context">Repasa el objetivo, indicaciones, material, pasos generales y precauciones. Los términos pueden variar entre instituciones: sigue siempre el protocolo local.</p><div class="catalog-grid">${catalog.map(([name,def,obj,ind,mat,steps,caution])=>`<section class="type-card"><h3>${name}</h3><p><b>Qué es:</b> ${def}</p><p><b>Objetivo:</b> ${obj}</p><p><b>Indicaciones:</b> ${ind}</p><p><b>Materiales:</b> ${mat}</p><p><b>Pasos generales:</b> ${steps}</p><p><b>Precauciones:</b> ${caution}</p></section>`).join('')}</div><p class="disclaimer">Material educativo; no sustituye guías clínicas vigentes, evaluación profesional ni indicaciones del equipo tratante.</p></div></div>`;root.querySelector('.close').onclick=()=>root.innerHTML='';root.querySelector('.modal-backdrop').onclick=e=>{if(e.target.classList.contains('modal-backdrop'))root.innerHTML=''};document.addEventListener('keydown',esc,{once:true});function esc(e){if(e.key==='Escape')root.innerHTML=''}}
+function toast(msg){$('#toastRoot').innerHTML=`<div class="toast">${msg}</div>`;setTimeout(()=>$('#toastRoot').innerHTML='',1800)}
+$('#soundBtn').onclick=()=>{state.sound=!state.sound;$('#soundBtn').textContent=state.sound?'🔊 Sonido':'🔇 Sonido';if(state.sound)play(true)};$('#catalogBtn').onclick=openCatalog;$('#startBtn').onclick=()=>startGame();levelCards();
+</script></body></html>
